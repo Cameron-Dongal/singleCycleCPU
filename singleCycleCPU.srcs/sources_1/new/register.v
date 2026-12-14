@@ -39,6 +39,7 @@ module register(
     dff dff1(
         .D(muxout),
         .clk(clk),
+        .reset(1'b0),
         .Q(dffout)
     );
     

@@ -35,8 +35,9 @@ module alu16bit(
     wire [15:0] b;
     mux16bit muxin2( .in1(in2), .in2(~in2), .sel(opcode[2]), .out(b));
     
+    //cin is 1 if opcode[2] is 1 which means subtraction because a + ~b + 1 = a - b
     wire [15:0] sum;
-    add16bit adder( .in1(a), .in2(b), .sum(sum));
+    add16bit adder( .in1(a), .in2(b), .cin(opcode[2]), .sum(sum));
     wire [15:0] nand15 = ~(a & b);
     
     wire [15:0] c;
@@ -45,7 +46,8 @@ module alu16bit(
     wire [15:0] fin;
     mux16bit invert_fin( .in1(c), .in2(~c), .sel(opcode[0]), .out(fin));
     
+    assign out = fin;
     assign zero = ~|fin;
-    assign neg = fin[3];
+    assign neg = fin[15];
     
 endmodule

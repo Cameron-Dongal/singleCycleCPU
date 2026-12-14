@@ -21,12 +21,15 @@
 
 
 module mux4bit(
-    input [4:0] in1,
-    input [4:0] in2,
+    input [3:0] in1,
+    input [3:0] in2,
     input sel,
-    output [4:0] out
+    output [3:0] out
     );
     
-    
+    wire notsel = ~sel;
+    wire [3:0] gated_a = in1 & {4{notsel}};
+    wire [3:0] gated_b = in2 & {4{sel}};
+    assign out = gated_a | gated_b;
     
 endmodule

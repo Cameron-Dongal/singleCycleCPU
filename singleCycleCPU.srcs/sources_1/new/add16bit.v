@@ -28,9 +28,9 @@ module add16bit(
     output cout
     );
     wire cout0, cout1, cout2;
-    add4bit add0( .in1(in1[3:0]),    .in2(in2[3:0]),    .cin(cin),   .sum(sum[3:0]),    .cout(cout0));
-    add4bit add1( .in1(in1[7:4]),    .in2(in2[7:4]),    .cin(cout0), .sum(sum[7:4]),    .cout(cout1));
-    add4bit add2( .in1(in1[11:8]),   .in2(in2[11:8]),   .cin(cout1), .sum(sum[11:8]),   .cout(cout2));
-    add4bit add3( .in1(in1[15:12]),  .in2(in2[15:12]),  .cin(cout2), .sum(sum[15:12]),  .cout(cout));
+    add4bit add0( .in1(in1[3:0]),    .in2(in2[3:0]),    .cin(cin),   .out(sum[3:0]),    .cout(cout0));
+    add4bit add1( .in1(in1[7:4]),    .in2(in2[7:4]),    .cin(cout0), .out(sum[7:4]),    .cout(cout1));
+    add4bit add2( .in1(in1[11:8]),   .in2(in2[11:8]),   .cin(cout1), .out(sum[11:8]),   .cout(cout2));
+    add4bit add3( .in1(in1[15:12]),  .in2(in2[15:12]),  .cin(cout2), .out(sum[15:12]),  .cout(cout));
     
 endmodule

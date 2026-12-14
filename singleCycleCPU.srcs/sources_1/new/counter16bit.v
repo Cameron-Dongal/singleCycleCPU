@@ -44,6 +44,7 @@ module counter16bit(
     add16bit cntadd(
         .in1(regout),
         .in2(16'h0001),
+        .cin(1'b0),
         .sum(sum)
     );
     

@@ -28,8 +28,8 @@ module mux(
     );
     
     wire notsel = ~sel; 
-    wire [3:0] gated_a = a & {4{notsel}}; 
-    wire [3:0] gated_b = b & {4{sel}}; 
-    assign c = gated_a | gated_b;
+    wire gated_a = in1 & notsel; 
+    wire gated_b = in2 & sel; 
+    assign out = gated_a | gated_b;
     
 endmodule

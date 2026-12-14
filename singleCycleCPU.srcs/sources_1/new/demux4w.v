@@ -36,21 +36,21 @@ module demux4w(
     
     demux dm1(
         .in(in),
-        .sel(sel[0]),
+        .sel(sel[1]),
         .out1(dm1out1),
         .out2(dm1out2)
     );
     
     demux dm2(
         .in(dm1out1),
-        .sel(sel[1]),
+        .sel(sel[0]),
         .out1(dm2out1),
         .out2(dm2out2)
     );
     
-    demux3 dm3(
+    demux dm3(
         .in(dm1out2),
-        .sel(sel[1]),
+        .sel(sel[0]),
         .out1(dm3out1),
         .out2(dm3out2)
     );

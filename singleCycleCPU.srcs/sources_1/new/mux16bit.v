@@ -31,6 +31,6 @@ module mux16bit(
     wire notsel = ~sel; 
     wire [15:0] gated_a = in1 & {16{notsel}}; 
     wire [15:0] gated_b = in2 & {16{sel}}; 
-    assign c = gated_a | gated_b;
+    assign out = gated_a | gated_b;
     
 endmodule

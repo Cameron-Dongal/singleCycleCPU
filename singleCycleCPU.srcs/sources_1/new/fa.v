@@ -35,13 +35,13 @@ module fa(
         .in1(in1),
         .in2(in2),
         .out(bridge),
-        .c(c1)
+        .carry(c1)
     );
     ha ha2(
         .in1(bridge),
         .in2(cin),
         .out(sum),
-        .c(c2)
+        .carry(c2)
     );
     assign cout = c2 | c1;
 
