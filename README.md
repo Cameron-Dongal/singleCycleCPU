@@ -25,7 +25,6 @@ The board wrapper ([fpga_top.v](fpga/fpga_top.v)) connects the CPU to the Nexys 
 ### 16-Bit ALU (`alu16bit.v`)
 ![16-bit ALU](fpga/diagrams/alu16bit.svg)
 
-*(Additional module schematics for `decoder.v` and `top.v` are in [fpga/diagrams/](fpga/diagrams/).)*
 =======
 ### 16-Bit ALU (`alu16bit.v`)
 ![16-bit ALU](fpga/diagrams/alu16bit.svg)
