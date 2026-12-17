@@ -1,9 +1,5 @@
 `timescale 1ns / 1ps
 
-`ifndef HEXPATH
- `define HEXPATH ""
-`endif
-
 module ram #(
     parameter [31:0] width_p = 16,
     parameter [31:0] depth_p = 256,
@@ -34,7 +30,7 @@ module ram #(
     integer i;
     initial begin
         if (init_p) begin
-            $readmemh({`HEXPATH, filename_p}, my_ram, 0, depth_p-1);
+            $readmemh(filename_p, my_ram, 0, depth_p-1);
         end else begin
             for (i = 0; i < depth_p; i = i + 1) begin
                 my_ram[i] = {width_p{1'b0}};
