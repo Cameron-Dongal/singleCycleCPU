@@ -15,9 +15,10 @@ The board wrapper ([fpga_top.v](fpga/fpga_top.v)) connects the CPU to the Nexys 
 - **Decoder (`decoder.v`):** Translates 16-bit instructions (`cToM`, `dst`, `op1`, `op2`, `opcode`, `JifZ`, and dual-mode 5-bit ALU immediate / 15-bit constant load).
 - **Memory (`top.v`, `ram.v`):** Separate 256-word instruction ROM and data RAM with combinational reads and clocked writes.
 
-| 16-Bit ALU (`alu16bit.v`) | CPU Core (`cpu.v`) |
-| :---: | :---: |
-| ![16-bit ALU](fpga/diagrams/alu16bit.svg) | ![CPU Core](fpga/diagrams/cpu.svg) |
+### 16-Bit ALU (`alu16bit.v`)
+![16-bit ALU](fpga/diagrams/alu16bit.svg)
+### CPU Core (`cpu.v`)
+![CPU Core](fpga/diagrams/cpu.svg)
 
 ---
 ## Verification & FPGA Results
