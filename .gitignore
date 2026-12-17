@@ -1,0 +1,19 @@
+# Simulation outputs
+*.out
+*.vcd
+
+# OpenXC7 / FPGA build artifacts
+*.json
+*.fasm
+*.frames
+*.bit
+chipdb-*.bin
+*.bba
+
+# Optional Vivado / local notes
+*.runs/
+*.cache/
+.Xil/
+MUSE_CONTEXT.md
+fpga/HOW_IT_WORKS.md
+fpga/stats_report.md
