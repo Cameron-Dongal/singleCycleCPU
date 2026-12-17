@@ -6,7 +6,7 @@ A 16-bit single-cycle CPU written in Verilog (inspired by [nand2tetris](https://
 The board wrapper ([fpga_top.v](fpga/fpga_top.v)) connects the CPU to the Nexys A7-100T's switches, LEDs, and 7-segment displays using memory-mapped I/O:
 - **Clock Divider:** Divides the 100 MHz board clock down to ~11.92 Hz (`cpu_clk`) so each update is visible, while the 7-segment scanner ([Design_code.v](fpga/seven_seg/Design_code.v)) runs at the full 100 MHz to avoid flicker.
 - **MMIO Input (`0x001E`):** Reading address `30` (`16'h001E`) returns the live 16-bit slide switches (`sw[15:0]`) instead of Data RAM.
-- **MMIO Output (`0x001F`):** Writing to address `31` (`16'h001F`) latches `result` onto `led[15:0]` (full 16-bit binary) and the right 4-digit 7-segment display (lowest 4 decimal digits, `0000`–`9999`), while the left 4-digit display shows `sw` (`0000`–`9999`).
+- **MMIO Output (`0x001F`):** Writing to address `31` (`16'h001F`) latches `result` onto `led[15:0]` (full 16-bit binary) and the right 4-digit 7-segment display (lowest 4 decimal digits, `0000`–`9999`), while the left 4-digit display shows the lowest 4 decimal digits of`sw`.
 - **Program ([program.hex](fpga/program.hex)):** A 13-instruction program (3 initialization instructions followed by a 10-instruction loop from `PC = 3` to `12`) reads `RAM[0]`, adds `sw`, saves the new sum back to `RAM[0]`, writes it to `0x001F`, and jumps back to `3` (`btnc` resets `PC` and `led` to `0`).
 ---
 ## Architecture
@@ -29,7 +29,7 @@ The board wrapper ([fpga_top.v](fpga/fpga_top.v)) connects the CPU to the Nexys 
 ## Verification & FPGA Results
 ### Simulation (`iverilog` / `vvp`)
 - `alu16bit_tb.v`: **628 tests, 0 failures** (edge cases + randomized inputs across all 16 opcodes).
-- `top_tb.v`: **PASS in 50 cycles** (21-instruction loop computing `sum = 3 + 2 + 1 = 6` in `RAM[1]`).
+- `top_tb.v`: **PASS in 50 cycles** (21-instruction program computing `sum = 3 + 2 + 1 = 6` in `RAM[1]`).
 ### Synthesis & Place-and-Route (`xc7a100tcsg324-1`)
 Synthesized `fpga_top.v` with Yosys `0.71` (`-nobram` Distributed LUTRAM) and placed/routed with `nextpnr-xilinx`:
 
